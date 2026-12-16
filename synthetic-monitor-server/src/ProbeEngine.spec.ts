@@ -305,12 +305,15 @@ describe("probeTcp", () => {
   it("succeeds against a listening port", async () => {
     const server = net.createServer();
     await new Promise<void>((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
-    const address = server.address() as net.AddressInfo;
-    const result = await probeTcp(tcpProbe({ target: `127.0.0.1:${address.port}` }));
-    expect(result.success).toBe(true);
-    expect(result.errorCode).toBeUndefined();
-    expect(result.durationMs).toBeGreaterThanOrEqual(0);
-    await new Promise<void>((resolveClose) => server.close(() => resolveClose()));
+    try {
+      const address = server.address() as net.AddressInfo;
+      const result = await probeTcp(tcpProbe({ target: `127.0.0.1:${address.port}` }));
+      expect(result.success).toBe(true);
+      expect(result.errorCode).toBeUndefined();
+      expect(result.durationMs).toBeGreaterThanOrEqual(0);
+    } finally {
+      await new Promise<void>((resolveClose) => server.close(() => resolveClose()));
+    }
   });
 
   it("reports connect_refused against a closed port", async () => {

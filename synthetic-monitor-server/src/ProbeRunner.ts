@@ -1,6 +1,6 @@
 import { SpanStatusCode } from "@opentelemetry/api";
 import { SeverityNumber } from "@opentelemetry/api-logs";
-import { Span } from "@opentelemetry/sdk-trace-base";
+import { Span } from "@opentelemetry/sdk-trace";
 import { OTelLogger, OTelTracer } from "./OTelContext";
 import { runProbe } from "./ProbeEngine";
 import { ProbeResult, ResolvedProbeConfig } from "./ProbeTypes";
