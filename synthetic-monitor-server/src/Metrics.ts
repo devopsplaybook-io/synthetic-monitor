@@ -64,19 +64,6 @@ export function MetricsInit(config: { PROBE_LOCATION: string }): void {
   );
 
   OTelMeter().createObservableGauge(
-    "probe.duration",
-    (observableResult) => {
-      for (const result of lastResults.values()) {
-        observableResult.observe(
-          parseFloat((result.durationMs / 1000).toFixed(3)),
-          probeAttributes(result),
-        );
-      }
-    },
-    "Probe round-trip duration in seconds",
-  );
-
-  OTelMeter().createObservableGauge(
     "probe.http.status_code",
     (observableResult) => {
       for (const result of lastResults.values()) {
@@ -91,21 +78,6 @@ export function MetricsInit(config: { PROBE_LOCATION: string }): void {
       }
     },
     "HTTP response status code of the last probe run (0 when no response was received)",
-  );
-
-  OTelMeter().createObservableGauge(
-    "probe.dns.lookup_time",
-    (observableResult) => {
-      for (const result of lastResults.values()) {
-        if (result.probeType === "dns") {
-          observableResult.observe(
-            parseFloat((result.durationMs / 1000).toFixed(3)),
-            probeAttributes(result),
-          );
-        }
-      }
-    },
-    "DNS resolution time of the last probe run in seconds",
   );
 
   OTelMeter().createObservableGauge(
