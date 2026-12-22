@@ -75,9 +75,7 @@ describe("Metrics", () => {
   it("registers only the documented probe gauges", () => {
     expect(Array.from(gauges.keys())).toEqual([
       "probe.success",
-      "probe.duration",
       "probe.http.status_code",
-      "probe.dns.lookup_time",
       "probe.tls.cert_remaining_days",
     ]);
     expect(counters).toEqual([]);
@@ -153,17 +151,6 @@ describe("Metrics", () => {
     expect(status[0]).toMatchObject({
       value: 0,
       attributes: { "probe.name": "web", "probe.type": "http" },
-    });
-  });
-
-  it("reports dns lookup time only for dns probes", () => {
-    recordProbeResult(makeResult({ probeName: "resolver", probeType: "dns", statusCode: undefined, durationMs: 250 }));
-    recordProbeResult(makeResult({ probeName: "web", probeType: "http" }));
-    const points = gauges.get("probe.dns.lookup_time").collect();
-    expect(points).toHaveLength(1);
-    expect(points[0]).toMatchObject({
-      value: 0.25,
-      attributes: { "probe.name": "resolver", "probe.type": "dns" },
     });
   });
 

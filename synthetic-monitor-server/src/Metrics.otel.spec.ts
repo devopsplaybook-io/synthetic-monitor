@@ -124,13 +124,22 @@ describe("Metrics (real sdk-metrics provider)", () => {
     await meter.shutdown();
   });
 
-  it("does not export either removed metric", async () => {
+  it("does not export removed metrics", async () => {
     recordProbeResult(result({ success: false, errorCode: "timeout" }));
+    recordProbeResult(
+      result({ probeName: "resolver", probeType: "dns", statusCode: undefined }),
+    );
 
     const exported = await meter.collect();
 
-    expect(pointsOf(exported, "synthetic-monitor.probe.runs.total")).toEqual([]);
-    expect(pointsOf(exported, "probe.last_result_age_seconds")).toEqual([]);
+    for (const metric of [
+      "synthetic-monitor.probe.runs.total",
+      "probe.last_result_age_seconds",
+      "probe.duration",
+      "probe.dns.lookup_time",
+    ]) {
+      expect(pointsOf(exported, metric)).toEqual([]);
+    }
   });
 
   it("exports exactly one probe.success series per probe through a failure and a recovery", async () => {

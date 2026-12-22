@@ -62,9 +62,7 @@ Observable gauges, registered once at startup; callbacks read the last-result st
 | Metric | Labels | Meaning |
 | --- | --- | --- |
 | `probe.success` | `probe.name`, `probe.type`, `probe.location` (when set) | 1 if the last run succeeded, 0 otherwise |
-| `probe.duration` | same | Last round-trip duration in seconds |
 | `probe.http.status_code` | same | Last HTTP response status code; **`0` means no response was received** (http probes only) |
-| `probe.dns.lookup_time` | same | Last DNS resolution time in seconds (`dns` probes) |
 | `probe.tls.cert_remaining_days` | same | Days remaining before the certificate expires (`tls` probes) |
 
 The `status_code` sentinel matters: not observing the metric while an endpoint is unreachable would keep displaying the last known status (a flat `200`) during an outage.
